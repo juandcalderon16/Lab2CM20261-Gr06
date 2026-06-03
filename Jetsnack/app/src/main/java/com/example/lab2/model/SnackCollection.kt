@@ -17,6 +17,10 @@
 package com.example.jetsnack.model
 
 import androidx.compose.runtime.Immutable
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlin.random.Random
 
 @Immutable
@@ -34,11 +38,63 @@ object SnackRepo {
     fun getInspiredByCart() = inspiredByCart
     fun getFilters() = filters
     fun getPriceFilters() = priceFilters
-    fun getCart() = cart
+    fun getCart(): List<OrderLine> = _cartFlow.value
     fun getSortFilters() = sortFilters
     fun getCategoryFilters() = categoryFilters
     fun getSortDefault() = sortDefault
     fun getLifeStyleFilters() = lifeStyleFilters
+
+
+    // 1. Reemplaza tu lista mutable vieja por este StateFlow reactivo:
+    private val _cartFlow = MutableStateFlow<List<OrderLine>>(emptyList())
+    val cartFlow: StateFlow<List<OrderLine>> = _cartFlow.asStateFlow()
+
+    // 2. Modifica u organiza tus funciones para que queden así:
+
+    fun addSnackToCart(snackId: Long, quantity: Int = 1) {
+        val snack = getSnack(snackId)
+
+        _cartFlow.update { currentCart ->
+            val existingLine = currentCart.find { it.snack.id == snackId }
+            if (existingLine != null) {
+                currentCart.map {
+                    // Si ya existe, le sumamos la cantidad seleccionada en lugar de solo 1
+                    if (it.snack.id == snackId) it.copy(count = it.count + quantity) else it
+                }
+            } else {
+                // Si es nuevo, lo agregamos con la cantidad seleccionada
+                currentCart + OrderLine(snack, count = quantity)
+            }
+        }
+    }
+
+    fun updateQuantity(snackId: Long, newCount: Int) {
+        _cartFlow.update { currentCart ->
+            currentCart.map {
+                if (it.snack.id == snackId) it.copy(count = newCount) else it
+            }
+        }
+    }
+
+    fun removeSnackFromCart(snackId: Long) {
+        _cartFlow.update { currentCart ->
+            currentCart.filter { it.snack.id != snackId }
+        }
+    }
+
+    fun clearCart() {
+        _cartFlow.value = emptyList()
+    }
+
+    // Variable para guardar el costo de envío. Por defecto empieza en 369
+    private var shippingCost: Long = 369
+
+    fun getShippingCosts(): Long = shippingCost
+
+    // Esta función la va a llamar tu Worker cuando descargue el dato de tu API REST
+    fun updateShippingCostFromApi(newCost: Long) {
+        shippingCost = newCost
+    }
 }
 
 /**
@@ -96,11 +152,7 @@ private val related = listOf(
     popular.copy(id = Random.nextLong()),
 )
 
-private val cart = listOf(
-    OrderLine(snacks[4], 2),
-    OrderLine(snacks[6], 3),
-    OrderLine(snacks[8], 1),
-)
+private val cart = mutableListOf<OrderLine>()
 
 @Immutable
 data class OrderLine(val snack: Snack, val count: Int)

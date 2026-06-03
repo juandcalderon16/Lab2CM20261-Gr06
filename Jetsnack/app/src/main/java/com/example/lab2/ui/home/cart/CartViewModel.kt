@@ -30,20 +30,23 @@ import kotlinx.coroutines.flow.StateFlow
  *
  * TODO: Move data to Repository so it can be displayed and changed consistently throughout the app.
  */
-class CartViewModel(private val snackbarManager: SnackbarManager, snackRepository: SnackRepo) : ViewModel() {
+class CartViewModel(
+    private val snackbarManager: SnackbarManager,
+    private val snackRepository: SnackRepo
+) : ViewModel() {
 
-    private val _orderLines: MutableStateFlow<List<OrderLine>> =
-        MutableStateFlow(snackRepository.getCart())
-    val orderLines: StateFlow<List<OrderLine>> get() = _orderLines
+    // 1. Reemplaza la variable _orderLines y orderLines por esta sola línea mágica:
+    val orderLines: StateFlow<List<OrderLine>> = snackRepository.cartFlow
 
-    // Logic to show errors every few requests
     private var requestCount = 0
     private fun shouldRandomlyFail(): Boolean = ++requestCount % 5 == 0
 
+    // 2. Borra por completo la función refreshCart() (¡ya no la necesitamos!)
+
     fun increaseSnackCount(snackId: Long) {
         if (!shouldRandomlyFail()) {
-            val currentCount = _orderLines.value.first { it.snack.id == snackId }.count
-            updateSnackCount(snackId, currentCount + 1)
+            val currentCount = orderLines.value.first { it.snack.id == snackId }.count
+            snackRepository.updateQuantity(snackId, currentCount + 1)
         } else {
             snackbarManager.showMessage(R.string.cart_increase_error)
         }
@@ -51,13 +54,11 @@ class CartViewModel(private val snackbarManager: SnackbarManager, snackRepositor
 
     fun decreaseSnackCount(snackId: Long) {
         if (!shouldRandomlyFail()) {
-            val currentCount = _orderLines.value.first { it.snack.id == snackId }.count
+            val currentCount = orderLines.value.first { it.snack.id == snackId }.count
             if (currentCount == 1) {
-                // remove snack from cart
                 removeSnack(snackId)
             } else {
-                // update quantity in cart
-                updateSnackCount(snackId, currentCount - 1)
+                snackRepository.updateQuantity(snackId, currentCount - 1)
             }
         } else {
             snackbarManager.showMessage(R.string.cart_decrease_error)
@@ -65,17 +66,12 @@ class CartViewModel(private val snackbarManager: SnackbarManager, snackRepositor
     }
 
     fun removeSnack(snackId: Long) {
-        _orderLines.value = _orderLines.value.filter { it.snack.id != snackId }
+        snackRepository.removeSnackFromCart(snackId)
     }
 
-    private fun updateSnackCount(snackId: Long, count: Int) {
-        _orderLines.value = _orderLines.value.map {
-            if (it.snack.id == snackId) {
-                it.copy(count = count)
-            } else {
-                it
-            }
-        }
+    fun checkout() {
+        snackRepository.clearCart()
+        snackbarManager.showMessage(R.string.cart_checkout)
     }
 
     /**
