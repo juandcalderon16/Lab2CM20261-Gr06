@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.widget
+package com.example.lab2.widget
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -36,12 +36,12 @@ import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.provideContent
-import com.example.jetsnack.R
-import com.example.jetsnack.ui.MainActivity
-import com.example.jetsnack.widget.data.RecentOrdersDataRepository
-import com.example.jetsnack.widget.data.RecentOrdersDataRepository.Companion.getImageTextListDataRepo
-import com.example.jetsnack.widget.layout.ImageTextListItemData
-import com.example.jetsnack.widget.layout.ImageTextListLayout
+import com.example.lab2.R
+import com.example.lab2.ui.MainActivity
+import com.example.lab2.widget.data.RecentOrdersDataRepository
+import com.example.lab2.widget.data.RecentOrdersDataRepository.Companion.getImageTextListDataRepo
+import com.example.lab2.widget.layout.ImageTextListItemData
+import com.example.lab2.widget.layout.ImageTextListLayout
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

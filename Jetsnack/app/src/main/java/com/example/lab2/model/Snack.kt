@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.model
+package com.example.lab2.model
 
 import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Immutable
-import com.example.jetsnack.R
+import com.example.lab2.R
 import kotlin.random.Random
 
 @Immutable

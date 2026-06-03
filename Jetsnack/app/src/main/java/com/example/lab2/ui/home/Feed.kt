@@ -16,7 +16,7 @@
 
 @file:OptIn(ExperimentalSharedTransitionApi::class)
 
-package com.example.jetsnack.ui.home
+package com.example.lab2.ui.home
 
 import android.content.res.Configuration
 import androidx.compose.animation.AnimatedVisibility
@@ -42,14 +42,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.jetsnack.model.Filter
-import com.example.jetsnack.model.SnackCollection
-import com.example.jetsnack.model.SnackRepo
-import com.example.jetsnack.ui.components.FilterBar
-import com.example.jetsnack.ui.components.JetsnackDivider
-import com.example.jetsnack.ui.components.JetsnackSurface
-import com.example.jetsnack.ui.components.SnackCollection
-import com.example.jetsnack.ui.theme.JetsnackTheme
+import com.example.lab2.model.Filter
+import com.example.lab2.model.SnackCollection
+import com.example.lab2.model.SnackRepo
+import com.example.lab2.ui.components.FilterBar
+import com.example.lab2.ui.components.JetsnackDivider
+import com.example.lab2.ui.components.JetsnackSurface
+import com.example.lab2.ui.components.SnackCollection
+import com.example.lab2.ui.theme.JetsnackTheme
 
 @Composable
 fun Feed(onSnackClick: (Long, String) -> Unit, modifier: Modifier = Modifier) {

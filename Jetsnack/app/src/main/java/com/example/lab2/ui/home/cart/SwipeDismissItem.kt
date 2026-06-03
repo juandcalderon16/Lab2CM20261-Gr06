@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.ui.home.cart
+package com.example.lab2.ui.home.cart
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition

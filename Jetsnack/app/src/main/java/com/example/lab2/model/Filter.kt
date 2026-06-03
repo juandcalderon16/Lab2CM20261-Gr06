@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.model
+package com.example.lab2.model
 
 import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableStateOf
-import com.example.jetsnack.R
+import com.example.lab2.R
 
 @Stable
 class Filter(val name: String, enabled: Boolean = false, @DrawableRes val icon: Int? = null) {

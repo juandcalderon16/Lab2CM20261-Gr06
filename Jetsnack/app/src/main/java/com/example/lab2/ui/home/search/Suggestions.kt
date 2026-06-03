@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.ui.home.search
+package com.example.lab2.ui.home.search
 
 import android.content.res.Configuration
 import androidx.compose.foundation.clickable
@@ -33,10 +33,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.jetsnack.model.SearchRepo
-import com.example.jetsnack.model.SearchSuggestionGroup
-import com.example.jetsnack.ui.components.JetsnackSurface
-import com.example.jetsnack.ui.theme.JetsnackTheme
+import com.example.lab2.model.SearchRepo
+import com.example.lab2.model.SearchSuggestionGroup
+import com.example.lab2.ui.components.JetsnackSurface
+import com.example.lab2.ui.theme.JetsnackTheme
 
 @Composable
 fun SearchSuggestions(suggestions: List<SearchSuggestionGroup>, onSuggestionSelect: (String) -> Unit) {

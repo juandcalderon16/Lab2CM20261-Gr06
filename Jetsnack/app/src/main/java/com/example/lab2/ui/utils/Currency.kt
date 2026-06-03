@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.ui.utils
+package com.example.lab2.ui.utils
 
 import java.math.BigDecimal
 import java.text.NumberFormat

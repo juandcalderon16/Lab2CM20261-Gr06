@@ -14,15 +14,14 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.ui.home.cart
+package com.example.lab2.ui.home.cart
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.example.jetsnack.R
-import com.example.jetsnack.model.OrderLine
-import com.example.jetsnack.model.SnackRepo
-import com.example.jetsnack.model.SnackbarManager
-import kotlinx.coroutines.flow.MutableStateFlow
+import com.example.lab2.R
+import com.example.lab2.model.OrderLine
+import com.example.lab2.model.SnackRepo
+import com.example.lab2.model.SnackbarManager
 import kotlinx.coroutines.flow.StateFlow
 
 /**

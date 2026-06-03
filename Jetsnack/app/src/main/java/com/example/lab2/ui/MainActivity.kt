@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.ui
+package com.example.lab2.ui
 
 import android.appwidget.AppWidgetManager
 import android.os.Build
@@ -25,7 +25,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.lifecycle.lifecycleScope
-import com.example.jetsnack.widget.RecentOrdersWidgetReceiver
+import com.example.lab2.widget.RecentOrdersWidgetReceiver
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 

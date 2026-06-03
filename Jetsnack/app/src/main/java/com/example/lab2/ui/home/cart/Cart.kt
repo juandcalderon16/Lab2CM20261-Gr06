@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.ui.home.cart
+package com.example.lab2.ui.home.cart
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.compose.animation.core.animateDpAsState
@@ -67,22 +67,22 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.jetsnack.R
-import com.example.jetsnack.model.OrderLine
-import com.example.jetsnack.model.SnackCollection
-import com.example.jetsnack.model.SnackRepo
-import com.example.jetsnack.ui.components.JetsnackButton
-import com.example.jetsnack.ui.components.JetsnackDivider
-import com.example.jetsnack.ui.components.JetsnackSurface
-import com.example.jetsnack.ui.components.QuantitySelector
-import com.example.jetsnack.ui.components.SnackCollection
-import com.example.jetsnack.ui.components.SnackImage
-import com.example.jetsnack.ui.home.DestinationBar
-import com.example.jetsnack.ui.snackdetail.nonSpatialExpressiveSpring
-import com.example.jetsnack.ui.snackdetail.spatialExpressiveSpring
-import com.example.jetsnack.ui.theme.AlphaNearOpaque
-import com.example.jetsnack.ui.theme.JetsnackTheme
-import com.example.jetsnack.ui.utils.formatPrice
+import com.example.lab2.R
+import com.example.lab2.model.OrderLine
+import com.example.lab2.model.SnackCollection
+import com.example.lab2.model.SnackRepo
+import com.example.lab2.ui.components.JetsnackButton
+import com.example.lab2.ui.components.JetsnackDivider
+import com.example.lab2.ui.components.JetsnackSurface
+import com.example.lab2.ui.components.QuantitySelector
+import com.example.lab2.ui.components.SnackCollection
+import com.example.lab2.ui.components.SnackImage
+import com.example.lab2.ui.home.DestinationBar
+import com.example.lab2.ui.snackdetail.nonSpatialExpressiveSpring
+import com.example.lab2.ui.snackdetail.spatialExpressiveSpring
+import com.example.lab2.ui.theme.AlphaNearOpaque
+import com.example.lab2.ui.theme.JetsnackTheme
+import com.example.lab2.ui.utils.formatPrice
 import kotlin.math.roundToInt
 
 @Composable

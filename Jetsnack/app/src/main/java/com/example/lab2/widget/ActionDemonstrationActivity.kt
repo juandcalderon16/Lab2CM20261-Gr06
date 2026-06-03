@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.widget
+package com.example.lab2.widget
 
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent

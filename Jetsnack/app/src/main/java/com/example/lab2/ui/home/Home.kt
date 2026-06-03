@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.ui.home
+package com.example.lab2.ui.home
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.FloatRange
@@ -74,14 +74,14 @@ import androidx.navigation.NavDeepLink
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.navDeepLink
-import com.example.jetsnack.R
-import com.example.jetsnack.ui.LocalNavAnimatedVisibilityScope
-import com.example.jetsnack.ui.components.JetsnackSurface
-import com.example.jetsnack.ui.home.cart.Cart
-import com.example.jetsnack.ui.home.search.Search
-import com.example.jetsnack.ui.snackdetail.nonSpatialExpressiveSpring
-import com.example.jetsnack.ui.snackdetail.spatialExpressiveSpring
-import com.example.jetsnack.ui.theme.JetsnackTheme
+import com.example.lab2.R
+import com.example.lab2.ui.LocalNavAnimatedVisibilityScope
+import com.example.lab2.ui.components.JetsnackSurface
+import com.example.lab2.ui.home.cart.Cart
+import com.example.lab2.ui.home.search.Search
+import com.example.lab2.ui.snackdetail.nonSpatialExpressiveSpring
+import com.example.lab2.ui.snackdetail.spatialExpressiveSpring
+import com.example.lab2.ui.theme.JetsnackTheme
 import java.util.Locale
 
 fun NavGraphBuilder.composableWithCompositionLocal(

@@ -14,16 +14,16 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.widget.data
+package com.example.lab2.widget.data
 
 import android.content.Context
 import androidx.annotation.DrawableRes
 import androidx.core.content.ContextCompat.getString
 import androidx.glance.GlanceId
-import com.example.jetsnack.R
-import com.example.jetsnack.model.Snack
-import com.example.jetsnack.model.snacks
-import com.example.jetsnack.widget.layout.ImageTextListItemData
+import com.example.lab2.R
+import com.example.lab2.model.Snack
+import com.example.lab2.model.snacks
+import com.example.lab2.widget.layout.ImageTextListItemData
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.ui.home.search
+package com.example.lab2.ui.home.search
 
 import android.content.res.Configuration
 import androidx.compose.foundation.Image
@@ -44,15 +44,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.jetsnack.R
-import com.example.jetsnack.model.Snack
-import com.example.jetsnack.model.snacks
-import com.example.jetsnack.ui.components.JetsnackButton
-import com.example.jetsnack.ui.components.JetsnackDivider
-import com.example.jetsnack.ui.components.JetsnackSurface
-import com.example.jetsnack.ui.components.SnackImage
-import com.example.jetsnack.ui.theme.JetsnackTheme
-import com.example.jetsnack.ui.utils.formatPrice
+import com.example.lab2.R
+import com.example.lab2.model.Snack
+import com.example.lab2.model.snacks
+import com.example.lab2.ui.components.JetsnackButton
+import com.example.lab2.ui.components.JetsnackDivider
+import com.example.lab2.ui.components.JetsnackSurface
+import com.example.lab2.ui.components.SnackImage
+import com.example.lab2.ui.theme.JetsnackTheme
+import com.example.lab2.ui.utils.formatPrice
 
 @Composable
 fun SearchResults(searchResults: List<Snack>, onSnackClick: (Long, String) -> Unit) {

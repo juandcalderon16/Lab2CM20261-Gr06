@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.model
+package com.example.lab2.model
 
 import androidx.compose.runtime.Immutable
-import com.example.jetsnack.R
+import com.example.lab2.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext

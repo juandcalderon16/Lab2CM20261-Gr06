@@ -16,7 +16,7 @@
 
 @file:OptIn(ExperimentalSharedTransitionApi::class)
 
-package com.example.jetsnack.ui.components
+package com.example.lab2.ui.components
 
 import android.content.res.Configuration.UI_MODE_NIGHT_YES
 import androidx.annotation.DrawableRes
@@ -71,18 +71,18 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.example.jetsnack.R
-import com.example.jetsnack.model.CollectionType
-import com.example.jetsnack.model.Snack
-import com.example.jetsnack.model.SnackCollection
-import com.example.jetsnack.model.snacks
-import com.example.jetsnack.ui.LocalNavAnimatedVisibilityScope
-import com.example.jetsnack.ui.LocalSharedTransitionScope
-import com.example.jetsnack.ui.SnackSharedElementKey
-import com.example.jetsnack.ui.SnackSharedElementType
-import com.example.jetsnack.ui.snackdetail.nonSpatialExpressiveSpring
-import com.example.jetsnack.ui.snackdetail.snackDetailBoundsTransform
-import com.example.jetsnack.ui.theme.JetsnackTheme
+import com.example.lab2.R
+import com.example.lab2.model.CollectionType
+import com.example.lab2.model.Snack
+import com.example.lab2.model.SnackCollection
+import com.example.lab2.model.snacks
+import com.example.lab2.ui.LocalNavAnimatedVisibilityScope
+import com.example.lab2.ui.LocalSharedTransitionScope
+import com.example.lab2.ui.SnackSharedElementKey
+import com.example.lab2.ui.SnackSharedElementType
+import com.example.lab2.ui.snackdetail.nonSpatialExpressiveSpring
+import com.example.lab2.ui.snackdetail.snackDetailBoundsTransform
+import com.example.lab2.ui.theme.JetsnackTheme
 
 private val HighlightCardWidth = 170.dp
 private val HighlightCardPadding = 16.dp

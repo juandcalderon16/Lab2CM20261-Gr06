@@ -16,7 +16,7 @@
 
 @file:OptIn(ExperimentalSharedTransitionApi::class)
 
-package com.example.jetsnack.ui.home
+package com.example.lab2.ui.home
 
 import android.content.res.Configuration
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -40,14 +40,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.jetsnack.R
-import com.example.jetsnack.ui.LocalNavAnimatedVisibilityScope
-import com.example.jetsnack.ui.LocalSharedTransitionScope
-import com.example.jetsnack.ui.components.JetsnackDivider
-import com.example.jetsnack.ui.components.JetsnackPreviewWrapper
-import com.example.jetsnack.ui.snackdetail.spatialExpressiveSpring
-import com.example.jetsnack.ui.theme.AlphaNearOpaque
-import com.example.jetsnack.ui.theme.JetsnackTheme
+import com.example.lab2.R
+import com.example.lab2.ui.LocalNavAnimatedVisibilityScope
+import com.example.lab2.ui.LocalSharedTransitionScope
+import com.example.lab2.ui.components.JetsnackDivider
+import com.example.lab2.ui.components.JetsnackPreviewWrapper
+import com.example.lab2.ui.snackdetail.spatialExpressiveSpring
+import com.example.lab2.ui.theme.AlphaNearOpaque
+import com.example.lab2.ui.theme.JetsnackTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

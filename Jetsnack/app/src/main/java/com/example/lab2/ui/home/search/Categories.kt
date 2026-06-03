@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.ui.home.search
+package com.example.lab2.ui.home.search
 
 import android.content.res.Configuration
 import androidx.compose.foundation.background
@@ -42,12 +42,12 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
-import com.example.jetsnack.R
-import com.example.jetsnack.model.SearchCategory
-import com.example.jetsnack.model.SearchCategoryCollection
-import com.example.jetsnack.ui.components.SnackImage
-import com.example.jetsnack.ui.components.VerticalGrid
-import com.example.jetsnack.ui.theme.JetsnackTheme
+import com.example.lab2.R
+import com.example.lab2.model.SearchCategory
+import com.example.lab2.model.SearchCategoryCollection
+import com.example.lab2.ui.components.SnackImage
+import com.example.lab2.ui.components.VerticalGrid
+import com.example.lab2.ui.theme.JetsnackTheme
 import kotlin.math.max
 
 @Composable

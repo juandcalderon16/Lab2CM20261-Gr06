@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.ui.home.search
+package com.example.lab2.ui.home.search
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Box
@@ -51,16 +51,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.jetsnack.R
-import com.example.jetsnack.model.Filter
-import com.example.jetsnack.model.SearchCategoryCollection
-import com.example.jetsnack.model.SearchRepo
-import com.example.jetsnack.model.SearchSuggestionGroup
-import com.example.jetsnack.model.Snack
-import com.example.jetsnack.model.SnackRepo
-import com.example.jetsnack.ui.components.JetsnackDivider
-import com.example.jetsnack.ui.components.JetsnackSurface
-import com.example.jetsnack.ui.theme.JetsnackTheme
+import com.example.lab2.R
+import com.example.lab2.model.Filter
+import com.example.lab2.model.SearchCategoryCollection
+import com.example.lab2.model.SearchRepo
+import com.example.lab2.model.SearchSuggestionGroup
+import com.example.lab2.model.Snack
+import com.example.lab2.model.SnackRepo
+import com.example.lab2.ui.components.JetsnackDivider
+import com.example.lab2.ui.components.JetsnackSurface
+import com.example.lab2.ui.theme.JetsnackTheme
 
 @Composable
 fun Search(onSnackClick: (Long, String) -> Unit, modifier: Modifier = Modifier, state: SearchState = rememberSearchState()) {

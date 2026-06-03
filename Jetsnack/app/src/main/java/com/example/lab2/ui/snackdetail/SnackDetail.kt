@@ -16,7 +16,7 @@
 
 @file:OptIn(ExperimentalSharedTransitionApi::class, ExperimentalAnimationApi::class)
 
-package com.example.jetsnack.ui.snackdetail
+package com.example.lab2.ui.snackdetail
 
 import android.content.res.Configuration
 import androidx.annotation.DrawableRes
@@ -95,24 +95,24 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
-import com.example.jetsnack.R
-import com.example.jetsnack.model.Snack
-import com.example.jetsnack.model.SnackCollection
-import com.example.jetsnack.model.SnackRepo
-import com.example.jetsnack.ui.LocalNavAnimatedVisibilityScope
-import com.example.jetsnack.ui.LocalSharedTransitionScope
-import com.example.jetsnack.ui.SnackSharedElementKey
-import com.example.jetsnack.ui.SnackSharedElementType
-import com.example.jetsnack.ui.components.JetsnackButton
-import com.example.jetsnack.ui.components.JetsnackDivider
-import com.example.jetsnack.ui.components.JetsnackPreviewWrapper
-import com.example.jetsnack.ui.components.JetsnackSurface
-import com.example.jetsnack.ui.components.QuantitySelector
-import com.example.jetsnack.ui.components.SnackCollection
-import com.example.jetsnack.ui.components.SnackImage
-import com.example.jetsnack.ui.theme.JetsnackTheme
-import com.example.jetsnack.ui.theme.Neutral8
-import com.example.jetsnack.ui.utils.formatPrice
+import com.example.lab2.R
+import com.example.lab2.model.Snack
+import com.example.lab2.model.SnackCollection
+import com.example.lab2.model.SnackRepo
+import com.example.lab2.ui.LocalNavAnimatedVisibilityScope
+import com.example.lab2.ui.LocalSharedTransitionScope
+import com.example.lab2.ui.SnackSharedElementKey
+import com.example.lab2.ui.SnackSharedElementType
+import com.example.lab2.ui.components.JetsnackButton
+import com.example.lab2.ui.components.JetsnackDivider
+import com.example.lab2.ui.components.JetsnackPreviewWrapper
+import com.example.lab2.ui.components.JetsnackSurface
+import com.example.lab2.ui.components.QuantitySelector
+import com.example.lab2.ui.components.SnackCollection
+import com.example.lab2.ui.components.SnackImage
+import com.example.lab2.ui.theme.JetsnackTheme
+import com.example.lab2.ui.theme.Neutral8
+import com.example.lab2.ui.utils.formatPrice
 import kotlin.math.max
 import kotlin.math.min
 

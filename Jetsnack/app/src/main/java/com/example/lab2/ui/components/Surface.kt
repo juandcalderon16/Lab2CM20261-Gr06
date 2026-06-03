@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.ui.components
+package com.example.lab2.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -33,12 +33,12 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-import com.example.jetsnack.ui.theme.JetsnackTheme
+import com.example.lab2.ui.theme.JetsnackTheme
 import kotlin.math.ln
 
 /**
  * An alternative to [androidx.compose.material3.Surface] utilizing
- * [com.example.jetsnack.ui.theme.JetsnackColors]
+ * [com.example.lab2.ui.theme.JetsnackColors]
  */
 @Composable
 fun JetsnackSurface(

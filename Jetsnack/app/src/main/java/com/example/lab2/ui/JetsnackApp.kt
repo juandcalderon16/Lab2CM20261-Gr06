@@ -18,7 +18,7 @@
     ExperimentalSharedTransitionApi::class,
 )
 
-package com.example.jetsnack.ui
+package com.example.lab2.ui
 
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -43,19 +43,19 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
-import com.example.jetsnack.ui.components.JetsnackScaffold
-import com.example.jetsnack.ui.components.JetsnackSnackbar
-import com.example.jetsnack.ui.components.rememberJetsnackScaffoldState
-import com.example.jetsnack.ui.home.HomeSections
-import com.example.jetsnack.ui.home.JetsnackBottomBar
-import com.example.jetsnack.ui.home.addHomeGraph
-import com.example.jetsnack.ui.home.composableWithCompositionLocal
-import com.example.jetsnack.ui.navigation.MainDestinations
-import com.example.jetsnack.ui.navigation.rememberJetsnackNavController
-import com.example.jetsnack.ui.snackdetail.SnackDetail
-import com.example.jetsnack.ui.snackdetail.nonSpatialExpressiveSpring
-import com.example.jetsnack.ui.snackdetail.spatialExpressiveSpring
-import com.example.jetsnack.ui.theme.JetsnackTheme
+import com.example.lab2.ui.components.JetsnackScaffold
+import com.example.lab2.ui.components.JetsnackSnackbar
+import com.example.lab2.ui.components.rememberJetsnackScaffoldState
+import com.example.lab2.ui.home.HomeSections
+import com.example.lab2.ui.home.JetsnackBottomBar
+import com.example.lab2.ui.home.addHomeGraph
+import com.example.lab2.ui.home.composableWithCompositionLocal
+import com.example.lab2.ui.navigation.MainDestinations
+import com.example.lab2.ui.navigation.rememberJetsnackNavController
+import com.example.lab2.ui.snackdetail.SnackDetail
+import com.example.lab2.ui.snackdetail.nonSpatialExpressiveSpring
+import com.example.lab2.ui.snackdetail.spatialExpressiveSpring
+import com.example.lab2.ui.theme.JetsnackTheme
 
 @Preview
 @Composable

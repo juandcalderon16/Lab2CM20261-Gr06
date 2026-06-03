@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.widget.utils
+package com.example.lab2.widget.utils
 
 import androidx.glance.preview.ExperimentalGlancePreviewApi
 import androidx.glance.preview.Preview

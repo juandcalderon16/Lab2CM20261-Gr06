@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.ui.components
+package com.example.lab2.ui.components
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier

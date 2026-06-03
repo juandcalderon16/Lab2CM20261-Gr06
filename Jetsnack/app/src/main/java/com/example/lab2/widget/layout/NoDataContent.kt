@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.widget.layout
+package com.example.lab2.widget.layout
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp

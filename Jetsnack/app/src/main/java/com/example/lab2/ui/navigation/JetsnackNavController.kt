@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.ui.navigation
+package com.example.lab2.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable

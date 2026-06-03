@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.ui
+package com.example.lab2.ui
 
 data class SnackSharedElementKey(val snackId: Long, val origin: String, val type: SnackSharedElementType)
 

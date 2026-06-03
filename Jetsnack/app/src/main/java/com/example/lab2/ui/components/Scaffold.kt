@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.ui.components
+package com.example.lab2.ui.components
 
 import android.content.res.Resources
 import androidx.compose.foundation.layout.PaddingValues
@@ -31,8 +31,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import com.example.jetsnack.model.SnackbarManager
-import com.example.jetsnack.ui.theme.JetsnackTheme
+import com.example.lab2.model.SnackbarManager
+import com.example.lab2.ui.theme.JetsnackTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 

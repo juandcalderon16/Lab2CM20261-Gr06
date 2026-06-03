@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.ui.home
+package com.example.lab2.ui.home
 
 import android.content.res.Configuration
 import androidx.compose.foundation.Image
@@ -35,8 +35,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.jetsnack.R
-import com.example.jetsnack.ui.theme.JetsnackTheme
+import com.example.lab2.R
+import com.example.lab2.ui.theme.JetsnackTheme
 
 @Composable
 fun Profile(modifier: Modifier = Modifier) {

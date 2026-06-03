@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.ui.components
+package com.example.lab2.ui.components
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Snackbar
@@ -23,11 +23,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import com.example.jetsnack.ui.theme.JetsnackTheme
+import com.example.lab2.ui.theme.JetsnackTheme
 
 /**
  * An alternative to [androidx.compose.material3.Snackbar] utilizing
- * [com.example.jetsnack.ui.theme.JetsnackColors]
+ * [com.example.lab2.ui.theme.JetsnackColors]
  */
 @Composable
 fun JetsnackSnackbar(

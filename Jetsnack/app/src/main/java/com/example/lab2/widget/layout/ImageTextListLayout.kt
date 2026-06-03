@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.widget.layout
+package com.example.lab2.widget.layout
 
 import android.content.Intent
 import androidx.annotation.DrawableRes
@@ -46,22 +46,22 @@ import androidx.glance.preview.Preview
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
-import com.example.jetsnack.R
-import com.example.jetsnack.widget.layout.Dimensions.NUM_GRID_CELLS
-import com.example.jetsnack.widget.layout.Dimensions.fillItemItemPadding
-import com.example.jetsnack.widget.layout.Dimensions.filledItemCornerRadius
-import com.example.jetsnack.widget.layout.Dimensions.imageCornerRadius
-import com.example.jetsnack.widget.layout.Dimensions.verticalSpacing
-import com.example.jetsnack.widget.layout.Dimensions.widgetPadding
-import com.example.jetsnack.widget.layout.ImageTextListLayoutSize.Companion.shouldDisplayTrailingIconButton
-import com.example.jetsnack.widget.layout.ImageTextListLayoutSize.Companion.showTitleBar
-import com.example.jetsnack.widget.layout.ImageTextListLayoutSize.Large
-import com.example.jetsnack.widget.layout.ImageTextListLayoutSize.Medium
-import com.example.jetsnack.widget.layout.ImageTextListLayoutSize.Small
-import com.example.jetsnack.widget.utils.ActionUtils.actionStartDemoActivity
-import com.example.jetsnack.widget.utils.LargeWidgetPreview
-import com.example.jetsnack.widget.utils.MediumWidgetPreview
-import com.example.jetsnack.widget.utils.SmallWidgetPreview
+import com.example.lab2.R
+import com.example.lab2.widget.layout.Dimensions.NUM_GRID_CELLS
+import com.example.lab2.widget.layout.Dimensions.fillItemItemPadding
+import com.example.lab2.widget.layout.Dimensions.filledItemCornerRadius
+import com.example.lab2.widget.layout.Dimensions.imageCornerRadius
+import com.example.lab2.widget.layout.Dimensions.verticalSpacing
+import com.example.lab2.widget.layout.Dimensions.widgetPadding
+import com.example.lab2.widget.layout.ImageTextListLayoutSize.Companion.shouldDisplayTrailingIconButton
+import com.example.lab2.widget.layout.ImageTextListLayoutSize.Companion.showTitleBar
+import com.example.lab2.widget.layout.ImageTextListLayoutSize.Large
+import com.example.lab2.widget.layout.ImageTextListLayoutSize.Medium
+import com.example.lab2.widget.layout.ImageTextListLayoutSize.Small
+import com.example.lab2.widget.utils.ActionUtils.actionStartDemoActivity
+import com.example.lab2.widget.utils.LargeWidgetPreview
+import com.example.lab2.widget.utils.MediumWidgetPreview
+import com.example.lab2.widget.utils.SmallWidgetPreview
 
 private val CART_ITEMS_KEY = ActionParameters.Key<String>("CART_ITEMS_KEY")
 

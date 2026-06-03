@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.widget.layout
+package com.example.lab2.widget.layout
 
 import androidx.compose.runtime.Composable
 import androidx.glance.LocalContext
-import com.example.jetsnack.R
-import com.example.jetsnack.widget.utils.ActionUtils
+import com.example.lab2.R
+import com.example.lab2.widget.utils.ActionUtils
 
 /**
  * Content to be displayed when there are no items in the list. To be displayed below the

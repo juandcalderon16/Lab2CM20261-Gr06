@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package com.example.jetsnack.model
+package com.example.lab2.model
 
 import androidx.compose.runtime.Immutable
 import kotlinx.coroutines.flow.MutableStateFlow
