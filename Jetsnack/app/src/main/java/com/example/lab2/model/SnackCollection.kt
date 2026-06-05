@@ -28,6 +28,9 @@ data class SnackCollection(val id: Long, val name: String, val snacks: List<Snac
 
 enum class CollectionType { Normal, Highlight }
 
+private var dynamicShippingCost: Long = 369L
+private var dynamicTaxPercentage: Int = 0
+
 /**
  * A fake repo
  */
@@ -89,70 +92,78 @@ object SnackRepo {
     // Variable para guardar el costo de envío. Por defecto empieza en 369
     private var shippingCost: Long = 369
 
-    fun getShippingCosts(): Long = shippingCost
-
     // Esta función la va a llamar tu Worker cuando descargue el dato de tu API REST
     fun updateShippingCostFromApi(newCost: Long) {
         shippingCost = newCost
     }
+
+    fun getShippingCosts(): Long = dynamicShippingCost
+    fun getTaxPercentage(): Int = dynamicTaxPercentage
+
+    // 🚀 ESTA FUNCIÓN LA LLAMARÁ EL WORKER DESDE EL SÓTANO:
+    fun updateRemoteConfig(newCost: Long, newTax: Int) {
+        dynamicShippingCost = newCost
+        dynamicTaxPercentage = newTax
+        println("--- REPO ACTUALIZADO DESDE INTERNET: Envio: $$newCost, Impuesto: $newTax% ---")
+
+    }
+
+    /**
+     * Static data
+     */
+
+    private val tastyTreats = SnackCollection(
+        id = 1L,
+        name = "Android's picks",
+        type = CollectionType.Highlight,
+        snacks = snacks.subList(0, 13),
+    )
+
+    private val popular = SnackCollection(
+        id = Random.nextLong(),
+        name = "Popular on Jetsnack",
+        snacks = snacks.subList(14, 19),
+    )
+
+    private val wfhFavs = tastyTreats.copy(
+        id = Random.nextLong(),
+        name = "WFH favourites",
+    )
+
+    private val newlyAdded = popular.copy(
+        id = Random.nextLong(),
+        name = "Newly Added",
+    )
+
+    private val exclusive = tastyTreats.copy(
+        id = Random.nextLong(),
+        name = "Only on Jetsnack",
+    )
+
+    private val also = tastyTreats.copy(
+        id = Random.nextLong(),
+        name = "Customers also bought",
+    )
+
+    private val inspiredByCart = tastyTreats.copy(
+        id = Random.nextLong(),
+        name = "Inspired by your cart",
+    )
+
+    private val snackCollections = listOf(
+        tastyTreats,
+        popular,
+        wfhFavs,
+        newlyAdded,
+        exclusive,
+    )
+
+    private val related = listOf(
+        also.copy(id = Random.nextLong()),
+        popular.copy(id = Random.nextLong()),
+    )
+
+    private val cart = mutableListOf<OrderLine>()
 }
-
-/**
- * Static data
- */
-
-private val tastyTreats = SnackCollection(
-    id = 1L,
-    name = "Android's picks",
-    type = CollectionType.Highlight,
-    snacks = snacks.subList(0, 13),
-)
-
-private val popular = SnackCollection(
-    id = Random.nextLong(),
-    name = "Popular on Jetsnack",
-    snacks = snacks.subList(14, 19),
-)
-
-private val wfhFavs = tastyTreats.copy(
-    id = Random.nextLong(),
-    name = "WFH favourites",
-)
-
-private val newlyAdded = popular.copy(
-    id = Random.nextLong(),
-    name = "Newly Added",
-)
-
-private val exclusive = tastyTreats.copy(
-    id = Random.nextLong(),
-    name = "Only on Jetsnack",
-)
-
-private val also = tastyTreats.copy(
-    id = Random.nextLong(),
-    name = "Customers also bought",
-)
-
-private val inspiredByCart = tastyTreats.copy(
-    id = Random.nextLong(),
-    name = "Inspired by your cart",
-)
-
-private val snackCollections = listOf(
-    tastyTreats,
-    popular,
-    wfhFavs,
-    newlyAdded,
-    exclusive,
-)
-
-private val related = listOf(
-    also.copy(id = Random.nextLong()),
-    popular.copy(id = Random.nextLong()),
-)
-
-private val cart = mutableListOf<OrderLine>()
-
-@Immutable
-data class OrderLine(val snack: Snack, val count: Int)
+    @Immutable
+    data class OrderLine(val snack: Snack, val count: Int)

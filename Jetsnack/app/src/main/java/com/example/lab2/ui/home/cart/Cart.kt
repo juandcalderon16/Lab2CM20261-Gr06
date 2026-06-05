@@ -5,7 +5,7 @@
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
  *
- *     https://www.apache.org/licenses/LICENSE-2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing, software
  * distributed under the License is distributed on an "AS IS" BASIS,
@@ -75,7 +75,7 @@ import com.example.lab2.ui.components.JetsnackButton
 import com.example.lab2.ui.components.JetsnackDivider
 import com.example.lab2.ui.components.JetsnackSurface
 import com.example.lab2.ui.components.QuantitySelector
-import com.example.lab2.ui.components.SnackCollection
+import com.example.lab2.ui.components.SnackCollection as ComponentSnackCollection // ✅ Solucionado el duplicado con un alias
 import com.example.lab2.ui.components.SnackImage
 import com.example.lab2.ui.home.DestinationBar
 import com.example.lab2.ui.snackdetail.nonSpatialExpressiveSpring
@@ -190,18 +190,22 @@ private fun CartContent(
             }
         }
         item("summary") {
+            // ✅ Corregido el it.count explícito para evitar problemas de firmas
+            val totalSubtotal = orderLines.sumOf { line: OrderLine -> line.snack.price * line.count }
+
             SummaryItem(
                 modifier = Modifier.animateItem(
                     fadeInSpec = itemAnimationSpecFade,
                     fadeOutSpec = itemAnimationSpecFade,
                     placementSpec = itemPlacementSpec,
                 ),
-                subtotal = orderLines.sumOf { it.snack.price * it.count },
-                shippingCosts = 369,
+                subtotal = totalSubtotal,
+                shippingCosts = SnackRepo.getShippingCosts(),
+                taxPercentage = SnackRepo.getTaxPercentage() // ✅ Se añade el parámetro dinámico aquí
             )
         }
         item(key = "inspiredByCart") {
-            SnackCollection(
+            ComponentSnackCollection( // ✅ Usa el alias correcto de diseño
                 modifier = Modifier.animateItem(
                     fadeInSpec = itemAnimationSpecFade,
                     fadeOutSpec = itemAnimationSpecFade,
@@ -226,7 +230,6 @@ private fun SwipeDismissItemBackground(progress: Float) {
         horizontalAlignment = Alignment.End,
         verticalArrangement = Arrangement.Center,
     ) {
-        // Set 4.dp padding only if progress is less than halfway
         val padding: Dp by animateDpAsState(
             if (progress < 0.5f) 4.dp else 0.dp, label = "padding",
         )
@@ -247,9 +250,7 @@ private fun SwipeDismissItemBackground(progress: Float) {
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center,
                 ) {
-                    // Icon must be visible while in this width range
                     if (progress in 0.125f..0.475f) {
-                        // Icon alpha decreases as it is about to disappear
                         val iconAlpha: Float by animateFloatAsState(
                             if (progress > 0.4f) 0.5f else 1f, label = "icon alpha",
                         )
@@ -263,8 +264,6 @@ private fun SwipeDismissItemBackground(progress: Float) {
                             contentDescription = null,
                         )
                     }
-                    /*Text opacity increases as the text is supposed to appear in
-                                    the screen*/
                     val textAlpha by animateFloatAsState(
                         if (progress > 0.5f) 1f else 0.5f, label = "text alpha",
                     )
@@ -371,7 +370,15 @@ fun CartItem(
 }
 
 @Composable
-fun SummaryItem(subtotal: Long, shippingCosts: Long, modifier: Modifier = Modifier) {
+fun SummaryItem(
+    subtotal: Long,
+    shippingCosts: Long,
+    taxPercentage: Int, // ✅ Se añade el parámetro a la firma de la función
+    modifier: Modifier = Modifier
+) {
+    // 📈 Operación matemática para desglosar el impuesto cobrado desde MockAPI
+    val calculatedTax = (subtotal * taxPercentage) / 100
+
     Column(modifier) {
         Text(
             text = stringResource(R.string.cart_summary_header),
@@ -414,6 +421,24 @@ fun SummaryItem(subtotal: Long, shippingCosts: Long, modifier: Modifier = Modifi
                 modifier = Modifier.alignBy(LastBaseline),
             )
         }
+
+        // 📊 Fila visual para ver el IVA en el carrito
+        Row(modifier = Modifier.padding(horizontal = 24.dp)) {
+            Text(
+                text = "Impuestos ($taxPercentage%)",
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier
+                    .weight(1f)
+                    .wrapContentWidth(Alignment.Start)
+                    .alignBy(LastBaseline),
+            )
+            Text(
+                text = formatPrice(calculatedTax),
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.alignBy(LastBaseline),
+            )
+        }
+
         Spacer(modifier = Modifier.height(8.dp))
         JetsnackDivider()
         Row(modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)) {
@@ -427,7 +452,7 @@ fun SummaryItem(subtotal: Long, shippingCosts: Long, modifier: Modifier = Modifi
                     .alignBy(LastBaseline),
             )
             Text(
-                text = formatPrice(subtotal + shippingCosts),
+                text = formatPrice(subtotal + shippingCosts + calculatedTax), // ✅ Suma total con impuesto dinámico
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.alignBy(LastBaseline),
             )
@@ -443,12 +468,11 @@ private fun CheckoutBar(modifier: Modifier = Modifier) {
             JetsnackTheme.colors.uiBackground.copy(alpha = AlphaNearOpaque),
         ),
     ) {
-
         JetsnackDivider()
         Row {
             Spacer(Modifier.weight(1f))
             JetsnackButton(
-                onClick = { /* todo */ },
+                onClick = { SnackRepo.clearCart() }, // ✅ Limpia el carrito al comprar
                 shape = RectangleShape,
                 modifier = Modifier
                     .padding(horizontal = 12.dp, vertical = 8.dp)

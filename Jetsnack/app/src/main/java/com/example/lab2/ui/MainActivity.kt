@@ -28,6 +28,9 @@ import androidx.lifecycle.lifecycleScope
 import com.example.lab2.widget.RecentOrdersWidgetReceiver
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkManager
+import com.example.lab2.ShippingWorker
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -39,6 +42,8 @@ class MainActivity : ComponentActivity() {
             }
         }
         setContent { JetsnackApp() }
+        val shippingWorkRequest = OneTimeWorkRequestBuilder<ShippingWorker>().build()
+        WorkManager.getInstance(this).enqueue(shippingWorkRequest)
     }
 
     @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
