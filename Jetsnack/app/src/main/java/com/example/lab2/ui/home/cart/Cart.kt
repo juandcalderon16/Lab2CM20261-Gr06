@@ -75,7 +75,7 @@ import com.example.lab2.ui.components.JetsnackButton
 import com.example.lab2.ui.components.JetsnackDivider
 import com.example.lab2.ui.components.JetsnackSurface
 import com.example.lab2.ui.components.QuantitySelector
-import com.example.lab2.ui.components.SnackCollection as ComponentSnackCollection // ✅ Solucionado el duplicado con un alias
+import com.example.lab2.ui.components.SnackCollection as ComponentSnackCollection
 import com.example.lab2.ui.components.SnackImage
 import com.example.lab2.ui.home.DestinationBar
 import com.example.lab2.ui.snackdetail.nonSpatialExpressiveSpring
@@ -190,7 +190,6 @@ private fun CartContent(
             }
         }
         item("summary") {
-            // ✅ Corregido el it.count explícito para evitar problemas de firmas
             val totalSubtotal = orderLines.sumOf { line: OrderLine -> line.snack.price * line.count }
 
             SummaryItem(
@@ -201,11 +200,11 @@ private fun CartContent(
                 ),
                 subtotal = totalSubtotal,
                 shippingCosts = SnackRepo.getShippingCosts(),
-                taxPercentage = SnackRepo.getTaxPercentage() // ✅ Se añade el parámetro dinámico aquí
+                taxPercentage = SnackRepo.getTaxPercentage()
             )
         }
         item(key = "inspiredByCart") {
-            ComponentSnackCollection( // ✅ Usa el alias correcto de diseño
+            ComponentSnackCollection(
                 modifier = Modifier.animateItem(
                     fadeInSpec = itemAnimationSpecFade,
                     fadeOutSpec = itemAnimationSpecFade,
